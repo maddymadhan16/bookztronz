@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bookztronz — Online Book Store</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">📚 Bookztronz</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="books.html">Books</a></li>
+    <li><a href="cart.html">🛒 Cart <span id="cart-count" class="badge">0</span></a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover Your Next<br/><span>Favourite Book</span></h1>
+    <p>Browse 100+ books across genres. Fast delivery. Best prices.</p>
+    <a href="books.html" class="btn-primary">Shop Now</a>
+  </div>
+</section>
+
+<!-- FEATURED BOOKS -->
+<section class="section">
+  <h2 class="section-title">Featured Books</h2>
+  <div class="book-grid" id="featured-grid"></div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section bg-light">
+  <h2 class="section-title">Browse by Category</h2>
+  <div class="category-grid">
+    <div class="category-card" onclick="location.href='books.html?cat=Fiction'">📖 Fiction</div>
+    <div class="category-card" onclick="location.href='books.html?cat=Science'">🔬 Science</div>
+    <div class="category-card" onclick="location.href='books.html?cat=Technology'">💻 Technology</div>
+    <div class="category-card" onclick="location.href='books.html?cat=Self-Help'">🌱 Self-Help</div>
+    <div class="category-card" onclick="location.href='books.html?cat=History'">🏛️ History</div>
+    <div class="category-card" onclick="location.href='books.html?cat=Biography'">👤 Biography</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2025 Bookztronz. Built by Madhankumar M</p>
+</footer>
+
+<script src="js/books-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // Render 4 featured books
+  const grid = document.getElementById('featured-grid');
+  booksData.slice(0, 4).forEach(book => {
+    grid.innerHTML += createBookCard(book);
+  });
+  updateCartBadge();
+</script>
+</body>
+</html>

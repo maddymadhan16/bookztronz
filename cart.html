@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart — Bookztronz</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">📚 Bookztronz</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="books.html">Books</a></li>
+    <li><a href="cart.html" class="active">🛒 Cart <span id="cart-count" class="badge">0</span></a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<section class="section">
+  <h2 class="section-title">Your Cart</h2>
+  <div id="cart-container"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Bookztronz. Built by Madhankumar M</p>
+</footer>
+
+<script src="js/books-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const container = document.getElementById('cart-container');
+    updateCartBadge();
+
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="empty-cart">
+        <p>Your cart is empty.</p>
+        <a href="books.html" class="btn-primary">Browse Books</a>
+      </div>`;
+      return;
+    }
+
+    let total = 0;
+    let html = '<div class="cart-list">';
+    cart.forEach((item, i) => {
+      total += item.price * item.qty;
+      html += `<div class="cart-item">
+        <div class="cart-item-info">
+          <strong>${item.title}</strong>
+          <span>${item.author}</span>
+        </div>
+        <div class="cart-item-controls">
+          <button onclick="changeQty(${i}, -1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${i}, 1)">+</button>
+        </div>
+        <div class="cart-item-price">₹${(item.price * item.qty).toFixed(2)}</div>
+        <button class="remove-btn" onclick="removeItem(${i})">✕</button>
+      </div>`;
+    });
+    html += `</div>
+    <div class="cart-summary">
+      <div class="cart-total">Total: <strong>₹${total.toFixed(2)}</strong></div>
+      <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+      <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+    </div>`;
+    container.innerHTML = html;
+  }
+
+  function changeQty(index, delta) {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart[index].qty = Math.max(1, cart[index].qty + delta);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function removeItem(index) {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function clearCart() {
+    localStorage.removeItem('cart');
+    renderCart();
+  }
+
+  function placeOrder() {
+    if (!localStorage.getItem('loggedInUser')) {
+      alert('Please login to place an order.');
+      window.location.href = 'login.html';
+      return;
+    }
+    alert('✅ Order placed successfully! Thank you for shopping at Bookztronz.');
+    localStorage.removeItem('cart');
+    renderCart();
+  }
+
+  renderCart();
+</script>
+</body>
+</html>

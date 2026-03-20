@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Books — Bookztronz</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">📚 Bookztronz</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="books.html" class="active">Books</a></li>
+    <li><a href="cart.html">🛒 Cart <span id="cart-count" class="badge">0</span></a></li>
+    <li><a href="login.html">Login</a></li>
+  </ul>
+</nav>
+
+<section class="section">
+  <h2 class="section-title">All Books</h2>
+
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <input type="text" id="search-input" placeholder="Search books or author..." oninput="filterBooks()"/>
+    <select id="category-filter" onchange="filterBooks()">
+      <option value="">All Categories</option>
+      <option value="Fiction">Fiction</option>
+      <option value="Science">Science</option>
+      <option value="Technology">Technology</option>
+      <option value="Self-Help">Self-Help</option>
+      <option value="History">History</option>
+      <option value="Biography">Biography</option>
+    </select>
+    <select id="sort-filter" onchange="filterBooks()">
+      <option value="">Sort By</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="title">Title A-Z</option>
+    </select>
+  </div>
+
+  <p id="result-count" class="result-count"></p>
+  <div class="book-grid" id="books-grid"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Bookztronz. Built by Madhankumar M</p>
+</footer>
+
+<script src="js/books-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function filterBooks() {
+    const search = document.getElementById('search-input').value.toLowerCase();
+    const cat    = document.getElementById('category-filter').value;
+    const sort   = document.getElementById('sort-filter').value;
+
+    let filtered = booksData.filter(b => {
+      const matchSearch = b.title.toLowerCase().includes(search) || b.author.toLowerCase().includes(search);
+      const matchCat    = cat === '' || b.category === cat;
+      return matchSearch && matchCat;
+    });
+
+    if (sort === 'price-asc')  filtered.sort((a,b) => a.price - b.price);
+    if (sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
+    if (sort === 'title')      filtered.sort((a,b) => a.title.localeCompare(b.title));
+
+    const grid = document.getElementById('books-grid');
+    grid.innerHTML = filtered.map(b => createBookCard(b)).join('');
+    document.getElementById('result-count').textContent = `Showing ${filtered.length} books`;
+  }
+
+  // Check URL for category param
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat');
+  if (cat) document.getElementById('category-filter').value = cat;
+
+  filterBooks();
+  updateCartBadge();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — Bookztronz</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">📚 Bookztronz</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="books.html">Books</a></li>
+    <li><a href="cart.html">🛒 Cart <span id="cart-count" class="badge">0</span></a></li>
+    <li><a href="login.html" class="active">Login</a></li>
+  </ul>
+</nav>
+
+<section class="section">
+  <div class="auth-container">
+
+    <!-- LOGIN FORM -->
+    <div class="auth-card" id="login-card">
+      <h2>Login</h2>
+      <div id="login-msg" class="msg"></div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="Enter your email"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password"/>
+      </div>
+      <button class="btn-primary full-width" onclick="loginUser()">Login</button>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="toggleAuth()">Register</a></p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-card" id="register-card" style="display:none;">
+      <h2>Register</h2>
+      <div id="register-msg" class="msg"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Enter your full name"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="Enter your email"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Create a password"/>
+      </div>
+      <button class="btn-primary full-width" onclick="registerUser()">Register</button>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2025 Bookztronz. Built by Madhankumar M</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  function toggleAuth() {
+    const lc = document.getElementById('login-card');
+    const rc = document.getElementById('register-card');
+    lc.style.display = lc.style.display === 'none' ? 'block' : 'none';
+    rc.style.display = rc.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function registerUser() {
+    const name  = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const pass  = document.getElementById('reg-password').value.trim();
+    const msg   = document.getElementById('register-msg');
+
+    if (!name || !email || !pass) {
+      msg.textContent = 'Please fill all fields.'; msg.className = 'msg error'; return;
+    }
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    if (users.find(u => u.email === email)) {
+      msg.textContent = 'Email already registered.'; msg.className = 'msg error'; return;
+    }
+    users.push({ name, email, password: pass });
+    localStorage.setItem('users', JSON.stringify(users));
+    msg.textContent = '✅ Registered successfully! Please login.';
+    msg.className = 'msg success';
+    setTimeout(toggleAuth, 1500);
+  }
+
+  function loginUser() {
+    const email = document.getElementById('login-email').value.trim();
+    const pass  = document.getElementById('login-password').value.trim();
+    const msg   = document.getElementById('login-msg');
+
+    if (!email || !pass) {
+      msg.textContent = 'Please enter email and password.'; msg.className = 'msg error'; return;
+    }
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const user  = users.find(u => u.email === email && u.password === pass);
+    if (!user) {
+      msg.textContent = 'Invalid email or password.'; msg.className = 'msg error'; return;
+    }
+    localStorage.setItem('loggedInUser', JSON.stringify(user));
+    msg.textContent = `✅ Welcome back, ${user.name}!`; msg.className = 'msg success';
+    setTimeout(() => window.location.href = 'index.html', 1200);
+  }
+
+  updateCartBadge();
+</script>
+</body>
+</html>
